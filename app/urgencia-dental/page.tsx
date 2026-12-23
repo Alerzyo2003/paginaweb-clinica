@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import AvisoHorarioFestivo from '@/components/AvisoHorarioFestivo';
 import {
   AlertTriangle,
   ArrowRight,
@@ -12,6 +13,9 @@ import RevisadoPor from '@/components/RevisadoPor';
 import { CLINICA } from '@/lib/clinica';
 import { dancing, nunito } from '@/lib/fuentes';
 import { metaPagina } from '@/lib/seo';
+
+// Actualiza el aviso temporal sin modificar los horarios habituales.
+export const revalidate = 60;
 
 export const metadata = metaPagina({
   titulo: 'Urgencia dental en La Pintana',
@@ -101,6 +105,7 @@ export default function UrgenciaDentalPage() {
             {CLINICA.direccion.calle}. Te damos la primera hora disponible.
           </p>
 
+          <AvisoHorarioFestivo />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href={CLINICA.whatsappUrl}
