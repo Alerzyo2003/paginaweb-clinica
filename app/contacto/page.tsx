@@ -1,9 +1,13 @@
 import Link from 'next/link';
+import AvisoHorarioFestivo from '@/components/AvisoHorarioFestivo';
 import { CalendarCheck, Clock, Mail, MapPin, MessageCircle, Navigation, Phone, Siren } from 'lucide-react';
 import ResenasGoogle from '@/components/ResenasGoogle';
 import { AGENDA_HREF, CLINICA } from '@/lib/clinica';
 import { dancing, nunito } from '@/lib/fuentes';
 import { metaPagina } from '@/lib/seo';
+
+// Actualiza el aviso temporal sin modificar los horarios habituales.
+export const revalidate = 60;
 
 export const metadata = metaPagina({
   titulo: 'Contacto y cómo llegar · La Pintana',
@@ -38,6 +42,7 @@ export default function ContactoPage() {
             Estamos en {DIRECCION_COMPLETA}. La evaluación es gratis y ahí te entregamos tu presupuesto. Agenda en línea o
             escríbenos por WhatsApp.
           </p>
+          <AvisoHorarioFestivo />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href={AGENDA_HREF}
